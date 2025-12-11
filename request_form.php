@@ -30,25 +30,106 @@ session_start();
         /* Genel Stil */
         body {
             font-family: Arial, sans-serif;
-            background-color: #f8f9fa;
             color: #333;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            min-height: 100vh;
             margin: 0;
-            background: url(img/1.jpg) no-repeat;
-            opacity: 95%;
-            
+            padding: 40px 20px 80px;
+            background: linear-gradient(
+                135deg,
+                #0c0c0c 0%,
+                #1a1a2e 15%,
+                #16213e 35%,
+                #0f3460 50%,
+                #533a7d 70%,
+                #8b5a8c 85%,
+                #a0616a 100%
+            );
+            overflow-x: hidden;
+            position: relative;
+        }
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08);
+            animation: float 6s ease-in-out infinite;
+            box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
+        }
+        .shape:nth-child(1) {
+            width: 120px;
+            height: 80px;
+            border-radius: 15px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+            transform: rotate(15deg);
+        }
+        .shape:nth-child(2) {
+            width: 90px;
+            height: 140px;
+            border-radius: 12px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+            transform: rotate(-20deg);
+        }
+        .shape:nth-child(3) {
+            width: 100px;
+            height: 60px;
+            border-radius: 10px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+            transform: rotate(25deg);
+        }
+        .shape:nth-child(4) {
+            width: 80px;
+            height: 120px;
+            border-radius: 8px;
+            top: 10%;
+            right: 30%;
+            animation-delay: 1s;
+            transform: rotate(-10deg);
+        }
+        .shape:nth-child(5) {
+            width: 110px;
+            height: 70px;
+            border-radius: 14px;
+            bottom: 40%;
+            right: 20%;
+            animation-delay: 3s;
+            transform: rotate(30deg);
+        }
+        .shape:nth-child(6) {
+            width: 95px;
+            height: 95px;
+            border-radius: 20px;
+            top: 40%;
+            left: 5%;
+            animation-delay: 5s;
+            transform: rotate(-15deg);
+        }
+        @keyframes float {
+            0%,100% { transform: translateY(0px) rotate(var(--start-rotation, 0deg)); }
+            50% { transform: translateY(-20px) rotate(calc(var(--start-rotation, 0deg) + 180deg)); }
         }
         .container {
             width: 750px;
+            margin: 0 auto;
             border-radius: 10px;
             color: black;
             padding: 40px 35px 55px;
             border: 2px solid rgba(255, 255, 255, .2);
-            background: rgba(350, 355, 355, 0.4);
-            backdrop-filter: blur(70px);
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(30px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
         }
 
         .section-title h2 {
@@ -111,6 +192,14 @@ session_start();
         .logo{
         text-align: center;
         }
+        .logo img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
         .back-button {
         position: absolute;
         top: 10px;
@@ -142,6 +231,14 @@ session_start();
     </style>
 </head>
 <body>
+    <div class="bg-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
     <div class="container">
         <div class="main-menu">
             <a href="index.php">
@@ -149,7 +246,7 @@ session_start();
             </a>
         </div>
         <div class="section-title">
-            <div class="logo"><img src="img/climassist_logo.png" /></div><br>
+            <div class="logo"><img src="img/new_logo.png" /></div><br>
             <h2>Bakım Talebinizi Oluşturun</h2><br>
             <p class="description"><b>
                 Bakım talebinizi bize çevrimiçi olarak iletebilirsiniz. Size en kısa sürede dönüş yapabilmemiz için

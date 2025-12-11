@@ -1,486 +1,393 @@
 <?php
 session_start();
+
+$isLoggedIn = isset($_SESSION['user_id']);
+$isAdmin = isset($_SESSION['user_type']) && $_SESSION['user_type'] === 'Admin';
+$userDisplayName = 'Kullanıcı';
+
+if (!empty($_SESSION['user_name']) || !empty($_SESSION['user_surname'])) {
+    $userDisplayName = trim(
+        (isset($_SESSION['user_name']) ? $_SESSION['user_name'] : '') . ' ' .
+        (isset($_SESSION['user_surname']) ? $_SESSION['user_surname'] : '')
+    );
+    if ($userDisplayName === '') {
+        $userDisplayName = 'Kullanıcı';
+    }
+}
+
+$userDisplayName = htmlspecialchars($userDisplayName, ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Climassist | Yedek Parça, Montaj, Bakım</title>
-  <meta name="description"
-  content="Samsung VRF ve diğer ticari/bireysel klima ürünleri için yedek parça, montaj ve bakım hizmeti ihtiyaçlarınız için iletişime geçebilirsiniz. Kompröser, fan motoru, elektronik kart, sensör, kumanda ve daha fazla yedek parça için teklif isteyiniz. Tüm Türkiye için sevk ve servis operasyonumuz mevcuttur.">
-
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-    
-  <!-- Favicons -->
-  <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
-  <meta content="tr" http-equiv="Content-Language">
-  <meta name="description" content="Samsung VRF ve diğer ticari/bireysel klima ürünleri için yedek parça, montaj ve bakım hizmeti ihtiyaçlarınız için iletişime geçebilirsiniz. Kompröser, fan motoru, elektronik kart, sensör, kumanda ve daha fazla yedek parça için teklif isteyiniz. Tüm Türkiye için sevk ve servis operasyonumuz mevcuttur.">
+  <meta name="description" content="Samsung VRF ve diğer ticari/bireysel klima ürünleri için yedek parça, montaj ve bakım hizmeti ihtiyaçlarınız için iletişime geçebilirsiniz. Türkiye geneli sevk ve servis operasyonu için dijital talep yönetimi.">
   <link href="img/favicon.png" rel="icon">
   <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Özel CSS -->
-  <link href="style.css" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
-  <link href="vendor/animate.css/animate.min.css" rel="stylesheet">
-  <link href="vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="vendor/remixicon/remixicon.css" rel="stylesheet">
-  <link href="vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
+  <link rel="stylesheet" href="templatemo-glossy-touch.css">
 </head>
-
 <body>
-<<<<<<< HEAD
-<?php include 'header.php'; ?>
-=======
-  <div id="topbar" class="d-flex align-items-center fixed-top">
-    <div class="container d-flex justify-content-between">
-      <div class="contact-info d-flex align-items-center">
-        <i class="bi bi-envelope"></i> <a href="mailto:info@climassist.com">info@climassist.com</a>
-        <i class="bi bi-phone"></i> +90 212 699 99 95
-      </div>
-      <div class="d-none d-lg-flex social-links align-items-center">
-        <a href="#" class="twitter"><i class="bi bi-twitter"></i></a>
-        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-        <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+  <div class="bg-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <header>
+    <div class="container">
+      <nav class="glass">
+        <div class="logo" onclick="showPage('home')">
+          <div class="logo-icon">
+            <img src="img/new_logo.png" alt="Climassist" />
+          </div>
+          <span>Climassist</span>
+        </div>
+        <div class="nav-links primary">
+          <a href="#home" data-page="home" onclick="showPage('home')" class="active">Ana Sayfa</a>
+          <a href="#about" data-page="about" onclick="showPage('about')">Hakkımızda</a>
+          <a href="#services" data-page="services" onclick="showPage('services')">Hizmetler</a>
+          <a href="#contact" data-page="contact" onclick="showPage('contact')">İletişim</a>
+        </div>
+        <div class="nav-links actions">
+          <!-- <div class="cta-pair">
+            <a href="request_form.php" class="cta-link">Talep Oluştur</a>
+            <a href="code_track.php" class="ghost-button">Kod ile Takip</a>
+          </div> -->
+          <div class="auth-links">
+            <?php if ($isLoggedIn): ?>
+              <span class="user-pill">Merhaba, <?php echo $userDisplayName; ?></span>
+              <a href="show_request.php">Taleplerim</a>
+              <a href="reset_password.php">Şifre Yenile</a>
+              <?php if ($isAdmin): ?>
+                <a href="add_user.php">Kullanıcı Ekle</a>
+              <?php endif; ?>
+              <a href="logout.php" class="ghost-button">Çıkış Yap</a>
+            <?php else: ?>
+              <a href="login.php" class="ghost-button login-btn">Giriş Yap</a>
+              <a href="register.php" class="ghost-button">Kayıt Ol</a>
+            <?php endif; ?>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div id="home" class="page active">
+    <div class="container">
+      <div class="content-wrapper">
+        <section class="hero glass">
+          <div class="hero-image">
+            <img src="hero_img.png" alt="Climassist dijital servis platformu" />
+          </div>
+          <div class="hero-content">
+            <h1>Samsung VRF için Dijital Servis Deneyimi</h1>
+            <p>Climassist, Türkiye genelindeki ticari VRF sistemlerine yedek parça, montaj, devreye alma ve bakım hizmetlerini aynı platformdan yönetir. Dijital talep yönetimi sayesinde servis kayıtlarını güvenle takip edebilirsiniz.</p>
+            <div class="cta-group">
+              <a href="request_form.php" class="cta-button">Bakım Teklifi Al</a>
+              <a href="code_track.php" class="ghost-button">Takip Kodum Var</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="features">
+          <div class="feature-card glass">
+            <div class="feature-icon">🛠️</div>
+            <h3>Bakım & Onarım</h3>
+            <p>VRF sistemleriniz için periyodik bakım planları, detaylı raporlar ve yerinde müdahaleler.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="feature-icon">⚙️</div>
+            <h3>Orijinal Yedek Parça</h3>
+            <p>Komprasör, elektronik kart, sensör ve daha fazlası için stok ve sevkiyat yönetimi.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="feature-icon">📍</div>
+            <h3>Türkiye Genelinde Servis</h3>
+            <p>Merkezi planlama ile tüm şehirlerde saha ekiplerini aynı sistemden görevlendiriyoruz.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="feature-icon">📊</div>
+            <h3>Şeffaf İzleme</h3>
+            <p>Talep adımlarını gerçek zamanlı izleyin, servis notlarına ve dokümanlara tek panelden ulaşın.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="feature-icon">🚚</div>
+            <h3>Hızlı Lojistik</h3>
+            <p>Depomuzdan sahaya aynı gün sevkiyat ile duruş sürelerini minimuma indiriyoruz.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="feature-icon">🤝</div>
+            <h3>Partner Destek</h3>
+            <p>Kurumsal müşteri ekipleriyle ortak planlama, SLA yönetimi ve raporlama desteği.</p>
+          </div>
+        </section>
       </div>
     </div>
   </div>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="index.php">
-                <img src="img/climassist_logo.png" alt="Logo" style="height: 35px;">
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <?php if (isset($_SESSION['user_id'])): ?>
-                        <!-- Merhaba Kullanıcı Butonu -->
-                        <li class="nav-item">
-                            <a href="#" class="btn btn-primary ms-3" style="pointer-events: none;">
-                                Merhaba, 
-                                <?php 
-                                echo isset($_SESSION['user_name']) ? htmlspecialchars($_SESSION['user_name']) : "Kullanıcı";
-                                echo " ";
-                                echo isset($_SESSION['user_surname']) ? htmlspecialchars($_SESSION['user_surname']) : "";
-                                ?>
-                            </a>
-                        </li>
-                        <!-- Çıkış Yap Butonu -->
-                        <li class="nav-item">
-                            <a href="logout.php" class="btn btn-primary ms-3">Çıkış Yap</a>
-                        </li>
-                        <!-- Şifreyi Yenile Butonu -->
-                        <li class="nav-item">
-                            <a href="reset_password.php" class="btn btn-primary ms-3">Şifreyi Yenile</a>
-                        </li>
-                        <!-- Taleplerimi Görüntüle Butonu -->
-                        <li class="nav-item">
-                            <a href="show_request.php" class="btn btn-primary ms-3">Taleplerimi Görüntüle</a>
-                        </li>
-                        <!-- Adminler İçin Kullanıcı Ekle Butonu -->
-                        <?php if (isset($_SESSION['user_type']) && $_SESSION['user_type'] === 'Admin'): ?>
-                            <li class="nav-item">
-                                <a href="add_user.php" class="btn btn-primary ms-3">Kullanıcı Ekle</a>
-                            </li>
-                        <?php endif; ?>
-                    <?php else: ?>
-                        <!-- Giriş ve Kayıt Ol Butonları -->
-                        <li class="nav-item">
-                            <a href="login.php" class="btn btn-primary ms-3">Giriş Yap</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="register.php" class="btn btn-primary ms-3">Kayıt Ol</a>
-                        </li>
-                        <!-- Kod ile Takip Butonu -->
-                        <li class="nav-item">
-                            <a href="code_track.php" class="btn btn-primary ms-3">Kod ile Takip</a>
-                        </li>
-                    <?php endif; ?>
-                    <!-- Talep Oluştur Butonu -->
-                    <li class="nav-item">
-                        <a href="request_form.php" class="btn btn-primary ms-3">Talep Oluştur</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
 
-
->>>>>>> 5d74e715077eb81489b8b38e13c1ca6ed305b304
-
-
- <!-- Hero Start -->
- <section id="hero" class="d-flex align-items-center">
-  <div class="container">
-    <h1>Merhabalar,</h1>
-    <h2>Size nasıl yardımcı olabiliriz?</h2><br>
-    <p>Samsung klimalarınızın ihtiyaç duyabileceği orijinal yedek parçalar ve hizmetler için seçim yaparak hızlı bir başlangıç yapabilirsiniz.</p>
-    <a href="request_form.php" class="btn-get-started scrollto">Bakım teklifi almak istiyorum</a>
-    <a href="request_form.php" class="btn-get-started scrollto">Servis talebim var</a>
-  </div>
-</section>
-<!-- End Hero -->
-
-<!-- Start NedenBiz -->
-<section id="why-us" class="why-us">
-  <div class="container">
-
-    <div class="row">
-      <div class="col-lg-4 d-flex align-items-stretch">
-        <div class="content">
-          <h3>Neden Climassist?</h3>
-          <p>
-              Samsung sistem klimalar hakkında geçmişten bugüne uzanan tecrübemiz ile kurulum, bakım ve onarım konularında yetenekli ve bilgili profesyonel bir ekibiz.
-              Markamızı genel olarak, deneyimli teknik ekip, teknik uzmanlık, detaylara dikkat, problem çözme becerileri, müşteri hizmetleri becerileri ve güvenirlik bilincinin bir kombinasyonu olarak niteleyebiliriz.
-          </p>
-          <div class="text-center">
-            <a href="#" class="more-btn">Hakkımızda <i class="bx bx-chevron-right"></i></a>
+  <div id="about" class="page">
+    <div class="container">
+      <div class="content-wrapper">
+        <section class="about-content">
+          <div class="about-text glass">
+            <h2>Climassist Hakkında</h2>
+            <p>Samsung sistem klimalar için saha operasyonu, lojistik ve teknik dokümantasyonu tek platformda buluşturuyoruz. Dijital süreç tasarımlarımız sayesinde ekipleriniz talep açma, planlama ve raporlama adımlarında destek alır.</p>
+            <p>2015'ten bu yana yüzlerce projede müşteri tesislerini koruyor, enerji verimliliğini artıran çözümler sunuyoruz. Deneyimli mühendislik ekibimiz hassas veri güvenliği ve SLA beklentilerini merkeze alır.</p>
+            <p>Yedek parça yönetimi, garanti süreçleri, performans analitiği ve teknik eğitimlerle operasyonel verimliliğinizi sürekli iyileştiriyoruz.</p>
           </div>
-        </div>
-      </div>
-      <div class="col-lg-8 d-flex align-items-stretch">
-        <div class="icon-boxes d-flex flex-column justify-content-center">
-          <div class="row">
-            <div class="col-xl-4 d-flex align-items-stretch">
-              <div class="icon-box mt-4 mt-xl-0">
-                <i class="bx bx-task"></i>
-                <h4>Bakım Hizmeti</h4>
-                <p>Klima bakımı, ünitelerin verimli ve etkin bir şekilde çalışmasını sağlamak için önemlidir. Ünitelerin temizlenmesi, kablolama kontrolleri, soğutucu akışkan kontrolü ve performans değerlendirmesi ile sorunlu veya sorun yaratabilecek parçaların tespiti yapılır.</p>
-              </div>
+          <div class="stats">
+            <div class="stat-card glass">
+              <div class="stat-number">1200+</div>
+              <div class="stat-label">Tamamlanan Talep</div>
             </div>
-            <div class="col-xl-4 d-flex align-items-stretch">
-              <div class="icon-box mt-4 mt-xl-0">
-                <i class="bx bx-analyse"></i>
-                <h4>Yedek Parça</h4>
-                <p>Klima üniteleri, aşınma ve yıpranma veya diğer sorunlar nedeniyle zaman zaman değiştirilmesi gerekebilecek bir dizi bileşen içerir. Orijinal yedek parçalar ürününüzün ilk günkü performansına dönmesini sağlar.</p>
-              </div>
+            <div class="stat-card glass">
+              <div class="stat-number">250+</div>
+              <div class="stat-label">Aktif Müşteri</div>
             </div>
-            <div class="col-xl-4 d-flex align-items-stretch">
-              <div class="icon-box mt-4 mt-xl-0">
-                <i class="bx bx-wrench"></i>
-                <h4>Montaj hizmeti</h4>
-                <p>VRF sistem kurulumu karmaşık bir süreçtir ve eğitimli ve deneyimli bir ekip tarafından gerçekleştirilmelidir. Sistemin doğru şekilde kurulduğundan ve verimli bir şekilde çalıştığından emin olmak için tüm güvenlik yönergelerine uyulması ve uygun kurulum tekniklerinin kullanılması önemlidir.</p>
-              </div>
+            <div class="stat-card glass">
+              <div class="stat-number">15</div>
+              <div class="stat-label">Yıllık Deneyim</div>
+            </div>
+            <div class="stat-card glass">
+              <div class="stat-number">24/7</div>
+              <div class="stat-label">Destek</div>
             </div>
           </div>
-        </div><!-- End .content-->
+        </section>
+
+        <section class="team-section">
+          <h2>Uzman Ekip</h2>
+          <div class="team-grid">
+            <div class="team-member glass">
+              <div class="team-avatar">👷‍♂️</div>
+              <h3>Servis Koordinatörü</h3>
+              <p class="role">Saha operasyonları</p>
+              <p class="bio">Türkiye genelindeki ekipleri planlayan, iş güvenliği ve SLA takibini yöneten uzman.</p>
+            </div>
+            <div class="team-member glass">
+              <div class="team-avatar">🛠️</div>
+              <h3>Teknik Lider</h3>
+              <p class="role">VRF uzmanı</p>
+              <p class="bio">Kompleks arızalara müdahale eden, root-cause analizleriyle sistemi optimize eden mühendis.</p>
+            </div>
+            <div class="team-member glass">
+              <div class="team-avatar">📦</div>
+              <h3>Lojistik Sorumlusu</h3>
+              <p class="role">Yedek parça</p>
+              <p class="bio">Depo stoklarını gerçek zamanlı izleyip sevkiyat zincirini hızlı yöneten ekip lideri.</p>
+            </div>
+            <div class="team-member glass">
+              <div class="team-avatar">💻</div>
+              <h3>Dijital Operasyon</h3>
+              <p class="role">Platform geliştirme</p>
+              <p class="bio">Climassist platformunu geliştiren, raporlama ve müşteri entegrasyonlarını yöneten yazılım ekibi.</p>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
-
   </div>
-</section>
- <!-- End NedenBiz -->
 
-  <!-- ======= About Section ======= -->
-   <section id="about" class="about">
-    <div class="container-fluid">
+  <div id="services" class="page">
+    <div class="container">
+      <div class="content-wrapper">
+        <section class="hero glass">
+          <h1>Hizmet Paketlerimiz</h1>
+          <p>Talep yönetiminden montaja kadar uçtan uca çözümler</p>
+        </section>
 
-      <div class="row">
-        <div class="col-xl-5 col-lg-6 justify-content-center d-flex flex-column">
-          <img src="img/fingerprint.jpg">
-        </div>
-
-        <div class="col-xl-7 col-lg-6 icon-boxes d-flex flex-column align-items-stretch justify-content-center py-5 px-lg-5">
-          <h3>Tesisinizi sizin kadar önemseriz!</h3>
-          <p>Mekanik ekipman bakım ve onarımlarında bize duydukları güven ve uzun süreli partnerlikleri için müşterilerimize teşekkür ederiz. Bunun farkında olarak tesislerin sürekliliği ve verimliliği için çalışmalarımıza hız kesmeden devam ediyoruz.</p>
-
-          <div class="icon-box">
-            <div class="icon"><i class="bx bx-fingerprint"></i></div>
-            <h4 class="title"><a href="">Ekipmanlarınızın ihtiyacı olan bakımı uygularız&nbsp;&nbsp;</a></h4>
-            <p class="description">Ürün türüne ve&nbsp; özelliklerine göre izlenmesi gereken bakım rutinleri itina ile uygulanarak konfor şartlarının sürekliliği sağlanır&nbsp; &nbsp;</p>
+        <section class="services-grid">
+          <div class="service-card glass">
+            <div class="service-header">
+              <div class="service-icon">🧰</div>
+              <h3>Periyodik Bakım</h3>
+            </div>
+            <p>VRF ve split sistemlerde performans takibi, filtre değişimi ve kapsamlı raporlama.</p>
+            <ul class="service-features">
+              <li>Planlı saha ziyaretleri</li>
+              <li>Enerji verimliliği ölçümü</li>
+              <li>Risk raporları</li>
+              <li>Bakım sonrası takip</li>
+            </ul>
           </div>
 
-          <div class="icon-box">
-            <div class="icon"><i class="bx bx-lira"></i></div>
-            <h4 class="title"><a href="">Ekonomik ömrüne katkı sağlarız</a></h4>
-            <p class="description">Her mekanik ekipman gibi iklimlendirme ürünleri de bakıma ihtiyaç duymaktadır. Periyodik olarak yapılacak bakımlar cihazlarınızın ekonomik ömrünü uzatarak daha uzun süreler faydalanmanızı sağlayacaktır.</p>
+          <div class="service-card glass">
+            <div class="service-header">
+              <div class="service-icon">🏗️</div>
+              <h3>Montaj & Devreye Alma</h3>
+            </div>
+            <p>Yeni projeleriniz için keşif, montaj, basınç testleri ve kullanıcı eğitimleri.</p>
+            <ul class="service-features">
+              <li>Proje mühendisliği</li>
+              <li>Kalite kontrol checklist</li>
+              <li>Dokümantasyon</li>
+              <li>Eğitim oturumları</li>
+            </ul>
           </div>
 
-          <div class="icon-box">
-            <div class="icon"><i class="bx bx-line-chart-down"></i></div>
-            <h4 class="title"><a href="">Dönüşümlü major-minör bakımlar&nbsp;</a></h4>
-            <p class="description">Bu dönüşümle cihazlarınızın ekonomik ömrü uzayacağı gibi ürünleriniz sürekli kontrolü neticesinde erken teşhis yapılır, yedek parça bütçenizden tasarruf edersiniz.&nbsp; &nbsp;</p>
+          <div class="service-card glass">
+            <div class="service-header">
+              <div class="service-icon">🔄</div>
+              <h3>Yedek Parça Yönetimi</h3>
+            </div>
+            <p>Orijinal Samsung parçaları için stok, sevk ve garanti süreci yönetimi.</p>
+            <ul class="service-features">
+              <li>Gerçek zamanlı stok</li>
+              <li>Hızlı sevkiyat</li>
+              <li>Garanti desteği</li>
+              <li>Koşullu stok anlaşmaları</li>
+            </ul>
           </div>
 
-        </div>
+          <div class="service-card glass">
+            <div class="service-header">
+              <div class="service-icon">📡</div>
+              <h3>Uzaktan İzleme</h3>
+            </div>
+            <p>IoT sensörlerinden gelen verileri analiz ederek arızaları önceden tespit ediyoruz.</p>
+            <ul class="service-features">
+              <li>Alarm yönetimi</li>
+              <li>Trend analizi</li>
+              <li>SMS/E-posta bildirimleri</li>
+              <li>Merkezi dashboard</li>
+            </ul>
+          </div>
+
+          <div class="service-card glass">
+            <div class="service-header">
+              <div class="service-icon">📑</div>
+              <h3>Talep Yönetimi</h3>
+            </div>
+            <p>Kurumsal müşteriler için SLA bazlı takip, onay akışları ve detaylı raporlama.</p>
+            <ul class="service-features">
+              <li>Çok seviyeli onay</li>
+              <li>Rol bazlı erişim</li>
+              <li>Özel rapor setleri</li>
+              <li>ERP entegrasyonları</li>
+            </ul>
+          </div>
+
+          <div class="service-card glass">
+            <div class="service-header">
+              <div class="service-icon">🎓</div>
+              <h3>Teknik Eğitimler</h3>
+            </div>
+            <p>Saha ekipleri ve müşteriler için VRF sistemleri üzerine atölye ve sertifikasyon programları.</p>
+            <ul class="service-features">
+              <li>Yerinde eğitim</li>
+              <li>Online modüller</li>
+              <li>Uygulamalı senaryolar</li>
+              <li>Performans ölçümü</li>
+            </ul>
+          </div>
+        </section>
       </div>
-
     </div>
-  </section>
-  <!-- End About Section -->
-     
-  <!-- ======= Counts Section ======= -->
-     <section id="counts" class="counts">
-      <div class="container">
+  </div>
 
-        <div class="row">
-
-          <div class="col-lg-3 col-md-6">
-            <div class="count-box">
-              <i class="bi bi-building"></i>
-              <span data-purecounter-start="0" data-purecounter-end="850" data-purecounter-duration="3" class="purecounter"></span>
-              <p>Müşteri</p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 mt-5 mt-md-0">
-            <div class="count-box">
-              <i class="far fa-hospital"></i>
-              <span data-purecounter-start="0" data-purecounter-end="18" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Yedek Parça</p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 mt-5 mt-lg-0">
-            <div class="count-box">
-              <i class="fas fa-flask"></i>
-              <span data-purecounter-start="0" data-purecounter-end="3000" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Servis Hizmeti</p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 mt-5 mt-lg-0">
-            <div class="count-box">
-              <i class="fas fa-award"></i>
-              <span data-purecounter-start="0" data-purecounter-end="11500" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Bakım alan ünite</p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-    <!-- End Counts Section -->
-
-     <!-- ======= Gallery Section ======= -->
-    <section style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 40px; background-color: #f8f9fa;">
-      <div style="flex: 0 1 22%; min-width: 250px; background-color: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-        <p style="color: #101460; font-size: 22px; font-weight: bold; margin-bottom: 10px;">#1 Projelendirme ve Bütçeleme</p>
-        <p style="font-size: 18px; line-height: 1.6;">Projelendirme ve bütçeleme süreçlerinizde sunacağımız uzman destek ile projenizi güvenle yönetin.</p>
-      </div>
-      <div style="flex: 0 1 22%; min-width: 250px; background-color: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-        <p style="color: #101460; font-size: 22px; font-weight: bold; margin-bottom: 10px;">#2 VRF ve Mekanik Uygulamalar</p>
-        <p style="font-size: 18px; line-height: 1.6;">VRF, havalandırma ve yangın sistemlerinde yüksek kaliteli mekanik uygulamalarımızla konforlu ortamlar oluşturun.</p>
-      </div>
-      <div style="flex: 0 1 22%; min-width: 250px; background-color: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-        <p style="color: #101460; font-size: 22px; font-weight: bold; margin-bottom: 10px;">#3 Enerji Tasarrufu</p>
-        <p style="font-size: 18px; line-height: 1.6;">İşletmenizin sürdürülebilirliği için enerji tasarruflu çözümlerimiz ve çevreci uygulamalarımızdan faydalanın.</p>
-      </div>
-      <div style="flex: 0 1 22%; min-width: 250px; background-color: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-        <p style="color: #101460; font-size: 22px; font-weight: bold; margin-bottom: 10px;">#4 Tesis Yönetimi</p>
-        <p style="font-size: 18px; line-height: 1.6;">Profesyonel tesis yönetimi ile zamanınızı ve kaynaklarınızı en verimli şekilde kullanın.</p>
-      </div>
-      <div style="flex: 0 1 22%; min-width: 250px; background-color: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-        <p style="color: #101460; font-size: 22px; font-weight: bold; margin-bottom: 10px;">#5 Teknik Servis</p>
-        <p style="font-size: 18px; line-height: 1.6;">Teknik servis çözümlerimizle işletmenizde kesintisiz hizmet ve konforlu çalışma ortamı sağlayın.</p>
-      </div>
-      <div style="flex: 0 1 22%; min-width: 250px; background-color: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-        <p style="color: #101460; font-size: 22px; font-weight: bold; margin-bottom: 10px;">#6 Periyodik Bakım</p>
-        <p style="font-size: 18px; line-height: 1.6;">Önleyici ve periyodik bakım hizmetlerimizle arızalara karşı bir adım önde olun.</p>
-      </div>
-      <div style="flex: 0 1 22%; min-width: 250px; background-color: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-        <p style="color: #101460; font-size: 22px; font-weight: bold; margin-bottom: 10px;">#7 Faturalama ve Otomasyon</p>
-        <p style="font-size: 18px; line-height: 1.6;">Faturalama ve otomasyon süreçlerinizde iş yükünüzü hafifletiyoruz, siz işinize odaklanın.</p>
-      </div>
-      <div style="flex: 0 1 22%; min-width: 250px; background-color: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-        <p style="color: #101460; font-size: 22px; font-weight: bold; margin-bottom: 10px;">#8 Profesyonel Yaklaşım</p>
-        <p style="font-size: 18px; line-height: 1.6;">Kapsamlı hizmetlerimiz ve profesyonel yaklaşımımız ile operasyonel ihtiyaçlarınıza güçlü bir çözüm ortağıyız.</p>
-      </div>
-    </section>
-<!-- End Gallery Section -->
-
-<!-- ======= Services Section ======= -->
-<section id="services" class="services">
-      <div class="container">
-
-        <div class="row">
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-            <div class="icon-box">
-              <div class="icon"><i class="fas fa-heartbeat"></i></div>
-              <h4><a href="">Lorem Ipsum</a></h4>
-              <p>Voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi</p>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-md-0">
-            <div class="icon-box">
-              <div class="icon"><i class="fas fa-pills"></i></div>
-              <h4><a href="">Sed ut perspiciatis</a></h4>
-              <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore</p>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-lg-0">
-            <div class="icon-box">
-              <div class="icon"><i class="fas fa-hospital-user"></i></div>
-              <h4><a href="">Magni Dolores</a></h4>
-              <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia</p>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4">
-            <div class="icon-box">
-              <div class="icon"><i class="fas fa-dna"></i></div>
-              <h4><a href="">Nemo Enim</a></h4>
-              <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis</p>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4">
-            <div class="icon-box">
-              <div class="icon"><i class="fas fa-wheelchair"></i></div>
-              <h4><a href="">Dele cardo</a></h4>
-              <p>Quis consequatur saepe eligendi voluptatem consequatur dolor consequuntur</p>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4">
-            <div class="icon-box">
-              <div class="icon"><i class="fas fa-notes-medical"></i></div>
-              <h4><a href="">Divera don</a></h4>
-              <p>Modi nostrum vel laborum. Porro fugit error sit minus sapiente sit aspernatur</p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section><!-- End Services Section -->
-
-    <!-- ======= Contact Section ======= -->
-    <section id="contact" class="contact">
-      <div class="container">
-        <div class="section-title">
-          <h2>İletişim</h2>
-        </div>
-      </div>
-
-      <div>
-        <iframe style="border:0; width: 100%; height: 350px;" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3008.0928272446413!2d28.869414176530974!3d41.06696351580843!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab00f654f4e6f%3A0x6356d8e1c4c9306d!2sClimassist%20%7C%20Ozz%20Mühendislik!5e0!3m2!1str!2str!4v1723722832372!5m2!1str!2str" frameborder="0" allowfullscreen></iframe>
-      </div>
-
-      <div class="container">
-        <div class="row mt-5">
-
-          <div class="col-lg-4">
-            <div class="info">
-              <div class="address">
-                <i class="bi bi-geo-alt"></i>
-                <h4>Adres:</h4>
-                <p>Oruç Reis Mah. Giyimkent 8. Sokak No:45A Esenler/İstanbul</p>
+  <div id="contact" class="page">
+    <div class="container">
+      <div class="content-wrapper">
+        <section class="contact-grid">
+          <div class="contact-form glass">
+            <h2>Bizimle İletişime Geçin</h2>
+            <form class="contact-form-inner">
+              <div class="form-group">
+                <label for="name">Ad Soyad</label>
+                <input type="text" id="name" name="name" placeholder="Adınızı ve soyadınızı girin" required>
               </div>
+              <div class="form-group">
+                <label for="email">E-posta</label>
+                <input type="email" id="email" name="email" placeholder="ornek@climassist.com" required>
+              </div>
+              <div class="form-group">
+                <label for="subject">Konu</label>
+                <input type="text" id="subject" name="subject" placeholder="Talep veya proje detayı">
+              </div>
+              <div class="form-group">
+                <label for="message">Mesaj</label>
+                <textarea id="message" name="message" placeholder="Bizimle paylaşmak istediğiniz bilgileri yazın" required></textarea>
+              </div>
+              <button type="submit" class="cta-button">Mesaj Gönder</button>
+            </form>
+            <p class="form-helper">Detaylı bakım talebi açmak için <a href="request_form.php">Talep Formu</a>'nu kullanabilirsiniz.</p>
+          </div>
 
-              <div class="email">
-                <i class="bi bi-envelope"></i>
-                <h4>Email:</h4>
+          <div class="contact-info glass">
+            <h2>İletişim Bilgileri</h2>
+            <div class="contact-item">
+              <div class="contact-item-icon">📧</div>
+              <div class="contact-item-text">
+                <h4>E-posta</h4>
                 <p>info@climassist.com</p>
               </div>
-
-              <div class="phone">
-                <i class="bi bi-phone"></i>
-                <h4>Telefon:</h4>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📞</div>
+              <div class="contact-item-text">
+                <h4>Telefon</h4>
                 <p>+90 212 699 99 95</p>
               </div>
-
             </div>
-
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div class="contact-item-text">
+                <h4>Adres</h4>
+                <p>Oruçreis Mah. Giyimkent 8. Sokak<br>No:45A Esenler / İstanbul</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">🕒</div>
+              <div class="contact-item-text">
+                <h4>Çalışma Saatleri</h4>
+                <p>Hafta içi 09:00 - 18:00<br>Cumartesi 10:00 - 16:00</p>
+              </div>
+            </div>
           </div>
+        </section>
 
-          <div class="col-lg-8 mt-5 mt-lg-0">
-
-            <form action="forms/contact.php" method="post" role="form" class="php-email-form">
-              <div class="row">
-                <div class="col-md-6 form-group">
-                  <input type="text" name="name" class="form-control" id="name" placeholder="Adınız" required>
-                </div>
-                <div class="col-md-6 form-group mt-3 mt-md-0">
-                  <input type="email" class="form-control" name="email" id="email" placeholder="Email Adresiniz" required>
-                </div>
+        <section class="contact-map-section">
+          <div class="contact-map glass">
+            <h2>Merkez Lokasyon</h2>
+            <div class="map-container">
+              <div class="map-placeholder">
+                <div class="map-placeholder-icon">🗺️</div>
+                <p><strong>Oruçreis Mah. Giyimkent 8. Sokak</strong></p>
+                <p>No:45A Esenler / İstanbul</p>
+                <p style="margin-top: 15px; font-size: 12px; opacity: 0.7;">
+                  Google Maps veya başka bir servis entegrasyonu bu alana eklenebilir.
+                </p>
               </div>
-              <div class="form-group mt-3">
-                <input type="text" class="form-control" name="subject" id="subject" placeholder="Konu" required>
-              </div>
-              <div class="form-group mt-3">
-                <textarea class="form-control" name="message" rows="5" placeholder="Mesaj" required></textarea>
-              </div>
-              <div class="my-3">
-                <div class="loading">Loading</div>
-                <div class="error-message"></div>
-                <div class="sent-message">Your message has been sent. Thank you!</div>
-              </div>
-              <div class="text-center"><button type="submit">Mesajı Gönder</button></div>
-            </form>
-
+            </div>
           </div>
-
-        </div>
-
+        </section>
       </div>
-    </section>
-    <!-- End Contact Section -->
+    </div>
+  </div>
 
-
-</main>
-<!-- End #main -->
- <?php include 'footer.php';?>
-
-
-
-
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-
-  <script>
-    // Topbar ve navbar'ı kontrol et
-    document.addEventListener("DOMContentLoaded", function () {
-      const topbar = document.getElementById("topbar");
-      const navbar = document.querySelector(".navbar");
-      let lastScrollTop = 0;
-
-      window.addEventListener("scroll", function () {
-        const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-
-        if (currentScroll > lastScrollTop) {
-          // Aşağı kaydırılıyor: Topbar ve navbar kaybolur
-          topbar.style.top = "-40px";
-          navbar.style.top = "0"; // Navbar en üste yerleşir
-        } else {
-          // Yukarı kaydırılıyor: Topbar geri gelir ve navbar topbar'ın altına yerleşir
-          topbar.style.top = "0";
-          navbar.style.top = "40px"; // Navbar tekrar topbar'ın altına yerleşir
-        }
-
-        lastScrollTop = currentScroll <= 0 ? 0 : currentScroll; // Negatif kaydırmayı sıfırla
-      });
-    });
-  </script>
-
-   <!-- Vendor JS Files -->
-   <script src="vendor/purecounter/purecounter.js"></script>
-   <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-   <script src="vendor/glightbox/js/glightbox.min.js"></script>
-   <script src="vendor/swiper/swiper-bundle.min.js"></script>
-   <script src="vendor/php-email-form/validate.js"></script>
-   
-    <!-- Template Main JS File -->
-  <script src="js/main.js"></script>
-
-
+  <div id="footer">
+    <div class="container">
+      <footer class="glass">
+        <div class="footer-content">
+          <div class="footer-links">
+            <a href="#about" onclick="showPage('about')">Hakkımızda</a>
+            <a href="request_form.php">Talep Formu</a>
+            <a href="track_code.php">Kod ile Takip</a>
+            <a href="show_request.php">Taleplerim</a>
+            <a href="#contact" onclick="showPage('contact')">İletişim</a>
+          </div>
+          <div class="copyright">
+            &copy; <?php echo date('Y'); ?> Climassist. Tüm hakları saklıdır. Tasarım <a rel="nofollow" href="https://templatemo.com" target="_blank">TemplateMo</a> katkısı ile geliştirildi.
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <script src="templatemo-glossy-touch.js"></script>
 </body>
-
 </html>

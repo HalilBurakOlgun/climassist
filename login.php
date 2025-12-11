@@ -39,23 +39,103 @@
           justify-content: center;
           align-items: center;
           min-height: 100vh;
-          background: url(img/1.jpg) no-repeat;
-          background-position: center;
-          background-size: cover;
-          
+          padding: 60px 20px 80px;
+          background: linear-gradient(
+              135deg,
+              #0c0c0c 0%,
+              #1a1a2e 15%,
+              #16213e 35%,
+              #0f3460 50%,
+              #533a7d 70%,
+              #8b5a8c 85%,
+              #a0616a 100%
+          );
+          overflow-x: hidden;
+          position: relative;
+        }
+        .bg-shapes {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          z-index: -1;
+          overflow: hidden;
+        }
+        .shape {
+          position: absolute;
+          background: rgba(255, 255, 255, 0.08);
+          animation: float 6s ease-in-out infinite;
+          box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
+        }
+        .shape:nth-child(1) {
+          width: 120px;
+          height: 80px;
+          border-radius: 15px;
+          top: 20%;
+          left: 10%;
+          animation-delay: 0s;
+          transform: rotate(15deg);
+        }
+        .shape:nth-child(2) {
+          width: 90px;
+          height: 140px;
+          border-radius: 12px;
+          top: 60%;
+          right: 15%;
+          animation-delay: 2s;
+          transform: rotate(-20deg);
+        }
+        .shape:nth-child(3) {
+          width: 100px;
+          height: 60px;
+          border-radius: 10px;
+          bottom: 20%;
+          left: 20%;
+          animation-delay: 4s;
+          transform: rotate(25deg);
+        }
+        .shape:nth-child(4) {
+          width: 80px;
+          height: 120px;
+          border-radius: 8px;
+          top: 10%;
+          right: 30%;
+          animation-delay: 1s;
+          transform: rotate(-10deg);
+        }
+        .shape:nth-child(5) {
+          width: 110px;
+          height: 70px;
+          border-radius: 14px;
+          bottom: 40%;
+          right: 20%;
+          animation-delay: 3s;
+          transform: rotate(30deg);
+        }
+        .shape:nth-child(6) {
+          width: 95px;
+          height: 95px;
+          border-radius: 20px;
+          top: 40%;
+          left: 5%;
+          animation-delay: 5s;
+          transform: rotate(-15deg);
+        }
+        @keyframes float {
+          0%,100% { transform: translateY(0px) rotate(var(--start-rotation, 0deg)); }
+          50% { transform: translateY(-20px) rotate(calc(var(--start-rotation, 0deg) + 180deg)); }
         }
         .wrapper{
           width: 420px;
-          background: transparent;
           color: black;
           border-radius: 10px;
           padding: 30px 40px;
-          border-radius: 10px;
           margin: 0 10px;
           border: 2px solid rgba(255, 255, 255, .2);
-          background: rgba(173, 160, 160, 0.1);
-          backdrop-filter: blur(50px);
-        
+          background: rgba(255, 255, 255, 0.25);
+          backdrop-filter: blur(30px);
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
         }
         .wrapper h1{
           font-size: 40px;
@@ -144,6 +224,14 @@
     </style>
 </head>
 <body>
+  <div class="bg-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
   <?php include 'header.php'; ?>
     <div class="wrapper">
         <div class="main-menu">

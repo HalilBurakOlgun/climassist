@@ -88,7 +88,7 @@ if (!isset($_SESSION['user_id'])) {
     <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
         <div class="container">
             <a class="navbar-brand" href="index.php">
-                <img src="img/climassist_logo.png" alt="Logo" style="height: 35px;">
+                <img src="img/new_logo.png" alt="Logo" style="height: 35px;">
             </a>
         </div>
     </nav>
